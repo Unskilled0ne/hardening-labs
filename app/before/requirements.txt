@@ -1,0 +1,2 @@
+# A dependency with a well-known, stable advisory (CVE-2020-14343).
+PyYAML==5.3.1

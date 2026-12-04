@@ -1,0 +1,2 @@
+# Same app, dependency bumped to a fixed release.
+PyYAML==6.0.1
