@@ -11,7 +11,7 @@
 # Everything runs in pinned tool images so a local run matches CI exactly.
 set -uo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 ROOT="$PWD"
 
 SEMGREP=semgrep/semgrep:1.97.0
