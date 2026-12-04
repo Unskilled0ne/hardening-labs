@@ -1,0 +1,6 @@
+service: payments
+region: eu-west-1
+# BAD: hardcoded cloud credential committed to the repo. Fabricated value for
+# the secret-scanning gate — not a real key, but it matches the AWS detector.
+aws_access_key_id: AKIA4ZXR2MLND7QWP5TB
+aws_secret_access_key: 7Kq9fWcZ2pL8xRtY0nBvA3mHsQ1dJeUgN6iO4rT

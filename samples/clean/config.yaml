@@ -1,0 +1,5 @@
+service: payments
+region: eu-west-1
+# credentials come from the environment / secret store, never the repo
+aws_access_key_id_env: AWS_ACCESS_KEY_ID
+aws_secret_access_key_env: AWS_SECRET_ACCESS_KEY

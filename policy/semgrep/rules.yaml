@@ -1,0 +1,29 @@
+rules:
+  - id: yaml-unsafe-load
+    languages: [python]
+    severity: ERROR
+    message: >
+      yaml.load() without SafeLoader allows arbitrary Python object
+      construction from untrusted input. Use yaml.safe_load().
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader)
+      - pattern-not: yaml.safe_load(...)
+
+  - id: subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: >
+      subprocess with shell=True and a built command string is a command
+      injection sink. Pass an argument list and omit shell=True.
+    patterns:
+      - pattern: subprocess.$FN(..., shell=True, ...)
+
+  - id: python-eval
+    languages: [python]
+    severity: ERROR
+    message: >
+      eval() on caller-supplied data executes arbitrary code. Use an
+      allowlist lookup or ast.literal_eval for data.
+    patterns:
+      - pattern: eval(...)
