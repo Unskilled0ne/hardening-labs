@@ -1,0 +1,4 @@
+crash-*
+fuzz_vuln
+fuzz_fixed
+*.o
