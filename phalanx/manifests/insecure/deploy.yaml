@@ -1,0 +1,26 @@
+# Deliberately insecure workload — phalanx's gates must reject this.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels: {app: web}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+        - name: web
+          image: nginx:latest           # floating tag
+          securityContext:
+            privileged: true             # full host access
+            runAsUser: 0                 # root
+            allowPrivilegeEscalation: true
+            readOnlyRootFilesystem: false
+          ports:
+            - containerPort: 80
+          # no resource limits, no probes
+      volumes:
+        - name: host
+          hostPath: {path: /}            # mounts the host root
