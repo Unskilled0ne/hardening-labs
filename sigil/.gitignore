@@ -1,0 +1,8 @@
+sbom*.json
+sbom.cdx.json*
+*.sig
+*.pem
+cosign.key
+cosign.pub
+__pycache__/
+*.pyc
