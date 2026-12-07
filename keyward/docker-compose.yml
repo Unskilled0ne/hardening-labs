@@ -1,0 +1,13 @@
+# Vault in dev mode for a self-contained demo. No host port is published, so
+# this never collides with anything already listening on the machine.
+# Dev mode is in-memory and unsealed with a known root token: fine for a test
+# fixture, never for anything real (see README limits).
+services:
+  vault:
+    image: hashicorp/vault@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+    cap_add: [IPC_LOCK]
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: root
+      VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+    volumes:
+      - ./policies:/policies:ro
