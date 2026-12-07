@@ -1,13 +1,23 @@
-name: lint-manifests
+name: phalanx
 
 on:
   push:
     branches: [main]
+    paths:
+      - "phalanx/**"
+      - ".github/workflows/phalanx.yml"
   pull_request:
+    paths:
+      - "phalanx/**"
+      - ".github/workflows/phalanx.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: phalanx
 
 jobs:
   manifests:

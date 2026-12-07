@@ -1,23 +1,33 @@
-name: supply-chain
+name: lazaret
 
 on:
   push:
     branches: [main]
+    paths:
+      - "lazaret/**"
+      - ".github/workflows/lazaret.yml"
   pull_request:
+    paths:
+      - "lazaret/**"
+      - ".github/workflows/lazaret.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: lazaret
+
 jobs:
-  supplychain:
-    name: SBOM diff + vulnerability delta + VEX
+  scan:
+    name: flag EICAR, pass benign (real ClamAV)
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run the strata supply-chain proof
-        run: bash tests/run_supplychain.sh
+      - name: Run the lazaret antivirus proof
+        run: bash tests/run_scan.sh
 
   lint:
     runs-on: ubuntu-24.04

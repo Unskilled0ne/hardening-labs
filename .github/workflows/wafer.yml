@@ -1,23 +1,33 @@
-name: secrets
+name: wafer
 
 on:
   push:
     branches: [main]
+    paths:
+      - "wafer/**"
+      - ".github/workflows/wafer.yml"
   pull_request:
+    paths:
+      - "wafer/**"
+      - ".github/workflows/wafer.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: wafer
+
 jobs:
-  secrets:
-    name: prove least-privilege access and encryption-as-a-service
+  cookies:
+    name: hardened cookie has HttpOnly/Secure/SameSite; insecure lacks them
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run the keyward secrets proof
-        run: bash tests/run_secrets.sh
+      - name: Run the wafer cookie-flags proof
+        run: bash tests/run_cookies.sh
 
   lint:
     runs-on: ubuntu-24.04

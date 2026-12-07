@@ -1,13 +1,23 @@
-name: supply-chain
+name: sigil
 
 on:
   push:
     branches: [main]
+    paths:
+      - "sigil/**"
+      - ".github/workflows/sigil.yml"
   pull_request:
+    paths:
+      - "sigil/**"
+      - ".github/workflows/sigil.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: sigil
 
 jobs:
   gates:
@@ -64,6 +74,6 @@ jobs:
         with:
           name: signed-sbom
           path: |
-            sbom.cdx.json
-            sbom.cdx.json.sig
-            sbom.cdx.json.pem
+            sigil/sbom.cdx.json
+            sigil/sbom.cdx.json.sig
+            sigil/sbom.cdx.json.pem

@@ -1,23 +1,33 @@
-name: policy
+name: gasket
 
 on:
   push:
     branches: [main]
+    paths:
+      - "gasket/**"
+      - ".github/workflows/gasket.yml"
   pull_request:
+    paths:
+      - "gasket/**"
+      - ".github/workflows/gasket.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: gasket
+
 jobs:
-  policy:
-    name: prove the policy gates (real engines)
+  protopollute:
+    name: prove the prototype pollution, then that the safe merge blocks it
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run bulwark gates against the insecure and secure stacks
-        run: bash tests/run_policy.sh
+      - name: Run the gasket prototype-pollution proof
+        run: bash tests/run_protopollute.sh
 
   lint:
     runs-on: ubuntu-24.04

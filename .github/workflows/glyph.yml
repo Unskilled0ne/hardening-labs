@@ -1,23 +1,33 @@
-name: headers
+name: glyph
 
 on:
   push:
     branches: [main]
+    paths:
+      - "glyph/**"
+      - ".github/workflows/glyph.yml"
   pull_request:
+    paths:
+      - "glyph/**"
+      - ".github/workflows/glyph.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: glyph
+
 jobs:
-  headers:
-    name: hardened server has security headers, insecure one lacks them
+  unicode:
+    name: prove the look-alike bypass, then that canonicalization catches it
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run the lintel security-headers proof
-        run: bash tests/run_headers.sh
+      - name: Run the glyph Unicode-normalization proof
+        run: bash tests/run_unicode.sh
 
   lint:
     runs-on: ubuntu-24.04

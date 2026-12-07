@@ -1,23 +1,35 @@
-name: protopollute
+name: augur
 
 on:
   push:
     branches: [main]
+    paths:
+      - "augur/**"
+      - ".github/workflows/augur.yml"
   pull_request:
+    paths:
+      - "augur/**"
+      - ".github/workflows/augur.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: augur
+
 jobs:
-  protopollute:
-    name: prove the prototype pollution, then that the safe merge blocks it
+  contract:
+    name: fuzz APIs against their OpenAPI contract
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run the gasket prototype-pollution proof
-        run: bash tests/run_protopollute.sh
+      - name: Build and run the augur contract gate
+        run: |
+          docker build -t augur:ci .
+          docker run --rm augur:ci
 
   lint:
     runs-on: ubuntu-24.04

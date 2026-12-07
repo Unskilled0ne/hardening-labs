@@ -1,23 +1,33 @@
-name: cors
+name: weir
 
 on:
   push:
     branches: [main]
+    paths:
+      - "weir/**"
+      - ".github/workflows/weir.yml"
   pull_request:
+    paths:
+      - "weir/**"
+      - ".github/workflows/weir.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: weir
+
 jobs:
-  cors:
-    name: hardened CORS reflects only the allowlist; insecure reflects any origin
+  ratelimit:
+    name: throttle a burst on the limited endpoint, pass the open one
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run the palisade CORS proof
-        run: bash tests/run_cors.sh
+      - name: Run the weir rate-limit proof
+        run: bash tests/run_ratelimit.sh
 
   lint:
     runs-on: ubuntu-24.04

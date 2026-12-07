@@ -1,23 +1,33 @@
-name: scan
+name: lintel
 
 on:
   push:
     branches: [main]
+    paths:
+      - "lintel/**"
+      - ".github/workflows/lintel.yml"
   pull_request:
+    paths:
+      - "lintel/**"
+      - ".github/workflows/lintel.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: lintel
+
 jobs:
-  scan:
-    name: flag EICAR, pass benign (real ClamAV)
+  headers:
+    name: hardened server has security headers, insecure one lacks them
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run the lazaret antivirus proof
-        run: bash tests/run_scan.sh
+      - name: Run the lintel security-headers proof
+        run: bash tests/run_headers.sh
 
   lint:
     runs-on: ubuntu-24.04

@@ -1,23 +1,33 @@
-name: scan
+name: keyward
 
 on:
   push:
     branches: [main]
+    paths:
+      - "keyward/**"
+      - ".github/workflows/keyward.yml"
   pull_request:
+    paths:
+      - "keyward/**"
+      - ".github/workflows/keyward.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: keyward
+
 jobs:
-  scan:
-    name: prove the hardening gates (real scanners)
+  secrets:
+    name: prove least-privilege access and encryption-as-a-service
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run carapace gates against the insecure and secure images
-        run: bash tests/run_scan.sh
+      - name: Run the keyward secrets proof
+        run: bash tests/run_secrets.sh
 
   lint:
     runs-on: ubuntu-24.04

@@ -1,25 +1,33 @@
-name: contract
+name: palisade
 
 on:
   push:
     branches: [main]
+    paths:
+      - "palisade/**"
+      - ".github/workflows/palisade.yml"
   pull_request:
+    paths:
+      - "palisade/**"
+      - ".github/workflows/palisade.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: palisade
+
 jobs:
-  contract:
-    name: fuzz APIs against their OpenAPI contract
+  cors:
+    name: hardened CORS reflects only the allowlist; insecure reflects any origin
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Build and run the augur contract gate
-        run: |
-          docker build -t augur:ci .
-          docker run --rm augur:ci
+      - name: Run the palisade CORS proof
+        run: bash tests/run_cors.sh
 
   lint:
     runs-on: ubuntu-24.04
