@@ -4,3 +4,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions-minor-and-patch:
+        update-types: [minor, patch]
