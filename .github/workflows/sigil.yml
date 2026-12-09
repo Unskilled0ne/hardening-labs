@@ -50,22 +50,15 @@ jobs:
       - name: Install syft
         uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       - name: Install cosign
-        uses: sigstore/cosign-installer@dc72c7d5c4d10cd6bcb8cf6e3fd625a9e5e537da # v3.7.0
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Generate a CycloneDX SBOM for the clean sample
         run: syft scan dir:samples/clean -o cyclonedx-json=sbom.cdx.json
       - name: Keyless-sign the SBOM and publish a transparency log entry
-        env:
-          COSIGN_EXPERIMENTAL: "1"
-        run: |
-          cosign sign-blob --yes \
-            --output-signature sbom.cdx.json.sig \
-            --output-certificate sbom.cdx.json.pem \
-            sbom.cdx.json
+        run: cosign sign-blob --yes --bundle sbom.cdx.json.sigstore.json sbom.cdx.json
       - name: Verify the keyless signature against this workflow's identity
         run: |
           cosign verify-blob \
-            --signature sbom.cdx.json.sig \
-            --certificate sbom.cdx.json.pem \
+            --bundle sbom.cdx.json.sigstore.json \
             --certificate-identity-regexp "https://github.com/${GITHUB_REPOSITORY}/.github/workflows/.*" \
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
             sbom.cdx.json
@@ -75,5 +68,4 @@ jobs:
           name: signed-sbom
           path: |
             sigil/sbom.cdx.json
-            sigil/sbom.cdx.json.sig
-            sigil/sbom.cdx.json.pem
+            sigil/sbom.cdx.json.sigstore.json
