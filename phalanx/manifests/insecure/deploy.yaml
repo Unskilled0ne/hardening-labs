@@ -1,4 +1,4 @@
-# Deliberately insecure workload — phalanx's gates must reject this.
+# Deliberately insecure workload - phalanx's gates must reject this.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

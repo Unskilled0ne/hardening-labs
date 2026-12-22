@@ -1,4 +1,4 @@
-"""Remediated twin of the vulnerable sample — passes every gate."""
+"""Remediated twin of the vulnerable sample - passes every gate."""
 import ipaddress
 import subprocess
 import yaml

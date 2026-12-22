@@ -1,4 +1,4 @@
-"""The remediated twin — conforms to its own OpenAPI contract."""
+"""The remediated twin - conforms to its own OpenAPI contract."""
 from fastapi import FastAPI
 from pydantic import BaseModel
 
