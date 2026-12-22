@@ -1,4 +1,4 @@
-# Hardened workload — phalanx's gates must accept this.
+# Hardened workload - phalanx's gates must accept this.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

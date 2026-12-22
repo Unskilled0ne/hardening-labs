@@ -1,4 +1,4 @@
-# Remediated infrastructure — passes every bulwark policy.
+# Remediated infrastructure - passes every bulwark policy.
 
 resource "aws_s3_bucket" "data" {
   bucket = "bulwark-demo-data"

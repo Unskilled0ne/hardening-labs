@@ -7,7 +7,7 @@
 #
 # Gate 1: conftest (custom OPA/Rego pod-security policies)
 # Gate 2: kube-score, scoped to its security-essential checks (the checks that
-#         need extra cluster objects — NetworkPolicy, PDB, anti-affinity — are
+#         need extra cluster objects - NetworkPolicy, PDB, anti-affinity - are
 #         out of scope for a single-manifest lint and are ignored).
 set -uo pipefail
 
